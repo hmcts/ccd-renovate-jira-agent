@@ -214,3 +214,22 @@ A PR is skipped with `did not match any rule` when it does not meet any of the d
 - Security: CVE in title/body or a `security` label, and `create_jira_for.security` is true.
 - Major: keywords like `major`, `breaking`, or `migration`, or a major version bump in title/body, and `create_jira_for.major` is true.
 - Critical dependency: PR mentions a dependency in `critical_dependencies`, and `create_jira_for.critical-dep` is true.
+
+Example using locally with a session cookie:
+============================================
+
+export GITHUB_TOKEN='github-fine-grained-token-here'
+export JIRA_AUTH_MODE=cookie
+export JIRA_BASE_URL='https://hmcts.atlassian.net'
+
+unset JIRA_API_BASE_URL GITHUB_REPO TEST_PR_NUMBER REPO_LIST
+
+export JIRA_SESSION_COOKIE='session-cookie-here>'
+
+export REPO_LIST_FILE=./repo-list.txt
+export LOCAL_CONFIG_PATH=.github/renovate-jira.yml
+export MODE=run
+export MAX_NEW_JIRA_TICKETS=0
+export VERBOSE=1
+
+python main.py
